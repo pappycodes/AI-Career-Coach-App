@@ -64,6 +64,12 @@ Whether you are a student looking for the right university course or a graduate 
 * **Frontend:** Vercel
 * **Backend:** Render
 
+## Native Android app
+
+The Kotlin + Jetpack Compose client is being built as a separate project under
+[`android/`](android/README.md). Its Room-backed Clean Architecture foundation
+is documented there; the existing web frontend and Node backend are unchanged.
+
 ---
 
 ## 🚀 Local Installation Guide
