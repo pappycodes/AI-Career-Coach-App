@@ -8,6 +8,10 @@ import com.aicareercoach.android.data.local.dao.CreditTransactionDao
 import com.aicareercoach.android.data.local.dao.JobDao
 import com.aicareercoach.android.data.local.dao.ScamCheckDao
 import com.aicareercoach.android.data.local.dao.TailoredCvDao
+import com.aicareercoach.android.data.local.dao.InterviewSessionDao
+import com.aicareercoach.android.data.local.dao.PortfolioCaseStudyDao
+import com.aicareercoach.android.data.local.dao.SalarySnapshotDao
+import com.aicareercoach.android.data.local.dao.VaultDocumentDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -27,7 +31,7 @@ object DatabaseModule {
             context,
             CareerCoachDatabase::class.java,
             CareerCoachDatabase.DATABASE_NAME,
-        ).build()
+        ).addMigrations(CareerCoachDatabase.MIGRATION_1_2).build()
 
     @Provides
     fun provideJobDao(database: CareerCoachDatabase): JobDao = database.jobDao()
@@ -45,4 +49,20 @@ object DatabaseModule {
     @Provides
     fun provideCreditTransactionDao(database: CareerCoachDatabase): CreditTransactionDao =
         database.creditTransactionDao()
+
+    @Provides
+    fun provideInterviewSessionDao(database: CareerCoachDatabase): InterviewSessionDao =
+        database.interviewSessionDao()
+
+    @Provides
+    fun providePortfolioCaseStudyDao(database: CareerCoachDatabase): PortfolioCaseStudyDao =
+        database.portfolioCaseStudyDao()
+
+    @Provides
+    fun provideSalarySnapshotDao(database: CareerCoachDatabase): SalarySnapshotDao =
+        database.salarySnapshotDao()
+
+    @Provides
+    fun provideVaultDocumentDao(database: CareerCoachDatabase): VaultDocumentDao =
+        database.vaultDocumentDao()
 }

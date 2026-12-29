@@ -10,6 +10,9 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ApplicationDao {
+    @Query("SELECT * FROM applications WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): ApplicationEntity?
+
     @Query("SELECT * FROM applications ORDER BY updatedAt DESC")
     fun observeAll(): Flow<List<ApplicationEntity>>
 
