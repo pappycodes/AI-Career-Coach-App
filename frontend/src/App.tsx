@@ -2,134 +2,102 @@ import { useState } from 'react';
 import Dashboard from './pages/Dashboard';
 import Pathfinder from './pages/Pathfinder';
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+type Page = 'home' | 'dashboard' | 'pathfinder';
 
-  const navigateTo = (page: string) => {
-    window.scrollTo(0, 0); // Scroll to top when changing pages
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<Page>('home');
+
+  const navigateTo = (page: Page) => {
+    window.scrollTo(0, 0);
     setCurrentPage(page);
   };
 
   return (
-    <div style={{ minHeight: '100vh', width: '100%', position: 'relative' }}>
-      
-      {/* Background Orbs (Visual flair) */}
-      <div className="orb orb-1"></div>
-      <div className="orb orb-2"></div>
+    <div className="app-shell">
+      <header className="site-header">
+        <button className="wordmark" onClick={() => navigateTo('home')} aria-label="Forma home">
+          <span className="wordmark-mark">f.</span>
+          <span>forma<span className="wordmark-period">.</span></span>
+        </button>
+        <nav className="site-nav" aria-label="Main navigation">
+          <button className={currentPage === 'home' ? 'nav-link is-active' : 'nav-link'} onClick={() => navigateTo('home')}>Overview</button>
+          <button className={currentPage === 'dashboard' ? 'nav-link is-active' : 'nav-link'} onClick={() => navigateTo('dashboard')}>Find work</button>
+          <button className={currentPage === 'pathfinder' ? 'nav-link is-active' : 'nav-link'} onClick={() => navigateTo('pathfinder')}>Study in Kenya</button>
+        </nav>
+        <span className="header-note"><span className="status-dot" /> Made for your next step</span>
+      </header>
 
-      {/* NAVBAR */}
-      <nav className="responsive-nav">
-        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 'bold', background: 'linear-gradient(to right, #fff, #aaa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', cursor: 'pointer' }} onClick={() => navigateTo('home')}>
-          🚀 AI Career Coach
-        </h2>
-        <div>
-          <button onClick={() => navigateTo('home')} style={{ background: 'transparent', marginRight: '15px' }}>Home</button>
-          <button onClick={() => navigateTo('dashboard')} style={{ marginRight: '15px' }}>Jobs</button>
-          <button onClick={() => navigateTo('pathfinder')}>Student Guide</button>
-        </div>
-      </nav>
+      <main>
+        {currentPage === 'home' && (
+          <div className="home-page page-width">
+            <section className="hero">
+              <div className="hero-copy">
+                <p className="eyebrow"><span className="eyebrow-line" /> A career guide for Kenya</p>
+                <h1>Make your next move <em>mean something.</em></h1>
+                <p className="hero-intro">Find work that fits, or discover a course that takes you somewhere new. A little more clarity for whatever comes next.</p>
+                <div className="hero-actions">
+                  <button className="button button-primary" onClick={() => navigateTo('dashboard')}>Explore opportunities <span aria-hidden="true">↗</span></button>
+                  <button className="button button-text" onClick={() => navigateTo('pathfinder')}>Find a course <span aria-hidden="true">→</span></button>
+                </div>
+                <p className="hero-footnote">Thoughtful guidance. Local opportunities. Your call.</p>
+              </div>
+              <div className="hero-art" aria-label="Illustration of a path leading toward new opportunities" role="img">
+                <div className="art-topline"><span>YOUR WAY FORWARD</span><span>01 — 03</span></div>
+                <div className="art-orbit orbit-outer" />
+                <div className="art-orbit orbit-inner" />
+                <div className="art-sun" />
+                <div className="art-path" />
+                <div className="art-marker"><span>START<br />WHERE YOU ARE</span><i /></div>
+                <div className="art-caption"><span className="caption-number">01</span><span>Good work begins with<br />a direction, not a perfect plan.</span></div>
+                <span className="art-coordinate">NAIROBI · 1°17′S</span>
+              </div>
+            </section>
 
-      {/* --- HOME PAGE LANDING --- */}
-      {currentPage === 'home' && (
-        <div style={{ padding: '0 20px', maxWidth: '1200px', margin: '0 auto' }}>
-          
-          {/* HERO SECTION */}
-          <div style={{ textAlign: 'center', padding: '100px 0 60px 0' }}>
-            <h1 className="animate-fade-in" style={{ 
-              fontSize: '4.5rem', margin: '0 0 20px 0', lineHeight: 1.1,
-              background: 'linear-gradient(to right, #00d2ff, #3a7bd5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' 
-            }}>
-              Design Your Future.<br /> Powered by AI.
-            </h1>
-            <p className="animate-fade-in animate-delay-1" style={{ fontSize: '1.4rem', color: '#aaa', maxWidth: '700px', margin: '0 auto 40px auto' }}>
-              Stop guessing. Let artificial intelligence analyze your interests and match you with 
-              real jobs and university courses in Kenya instantly.
-            </p>
-            <div className="animate-fade-in animate-delay-2">
-              <button 
-                onClick={() => navigateTo('pathfinder')}
-                style={{ padding: '16px 40px', fontSize: '1.2rem', borderRadius: '50px', background: 'white', color: 'black', fontWeight: 'bold', marginRight: '20px' }}
-              >
-                I'm a Student 🎓
-              </button>
-              <button 
-                onClick={() => navigateTo('dashboard')}
-                style={{ padding: '16px 40px', fontSize: '1.2rem', borderRadius: '50px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}
-              >
-                I'm Job Hunting 💼
-              </button>
-            </div>
+            <section className="feature-section" aria-labelledby="features-heading">
+              <div className="section-heading">
+                <div><p className="eyebrow">A useful place to begin</p><h2 id="features-heading">Choose your next step.</h2></div>
+                <p>Two paths, one place to make a plan that feels like yours.</p>
+              </div>
+              <div className="feature-grid">
+                <button className="feature-card" onClick={() => navigateTo('dashboard')}>
+                  <span className="feature-number">01 / WORK</span>
+                  <span className="feature-icon icon-briefcase" aria-hidden="true">↗</span>
+                  <span className="feature-title">Find your kind of work</span>
+                  <span className="feature-description">Browse roles and take a closer look at what’s out there.</span>
+                  <span className="feature-link">Explore jobs <span aria-hidden="true">→</span></span>
+                </button>
+                <button className="feature-card" onClick={() => navigateTo('pathfinder')}>
+                  <span className="feature-number">02 / LEARNING</span>
+                  <span className="feature-icon icon-book" aria-hidden="true">↗</span>
+                  <span className="feature-title">Find a course worth taking</span>
+                  <span className="feature-description">Explore Kenyan institutions and get ideas shaped around you.</span>
+                  <span className="feature-link">Explore courses <span aria-hidden="true">→</span></span>
+                </button>
+                <div className="feature-note">
+                  <span className="note-mark">“</span>
+                  <p>You don’t need to have it all figured out. You just need a place to start.</p>
+                  <span className="note-byline">A NOTE TO YOUR FUTURE SELF</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="numbers-strip" aria-label="Education database coverage">
+              <div className="numbers-intro"><span className="eyebrow">Rooted here</span><p>Useful information, with Kenya in mind.</p></div>
+              <div className="number-item"><strong>47</strong><span>counties</span></div>
+              <div className="number-item"><strong>1,000<span>+</span></strong><span>courses to explore</span></div>
+              <div className="number-item"><strong>01</strong><span>next step: yours</span></div>
+            </section>
           </div>
+        )}
+        {currentPage === 'pathfinder' && <Pathfinder />}
+        {currentPage === 'dashboard' && <Dashboard />}
+      </main>
 
-          {/* FEATURES GRID */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', padding: '60px 0' }}>
-            
-            {/* Card 1 */}
-            <div className="glass-card animate-fade-in animate-delay-3" style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '15px' }}>🤖</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>AI Career Chatbot</h3>
-              <p style={{ color: '#aaa' }}>
-                Talk to our Gemini-powered AI. Tell it your hobbies (e.g., "I love gaming"), and it will recommend the perfect Kenyan degree for you.
-              </p>
-            </div>
-
-            {/* Card 2 */}
-            <div className="glass-card animate-fade-in animate-delay-3" style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '15px' }}>🌍</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Live Job Search</h3>
-              <p style={{ color: '#aaa' }}>
-                Access real-time job listings from Safaricom, Equity, and Google. We scan the web so you don't have to.
-              </p>
-            </div>
-
-            {/* Card 3 */}
-            <div className="glass-card animate-fade-in animate-delay-3" style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '15px' }}>🇰🇪</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Kenyan Database</h3>
-              <p style={{ color: '#aaa' }}>
-                A complete database of courses from Universities, KMTC, and TVETs. Filter by county and institution type instantly.
-              </p>
-            </div>
-
-          </div>
-
-          {/* STATS SECTION */}
-          <div className="glass-card animate-fade-in animate-delay-3" style={{ display: 'flex', justifyContent: 'space-around', padding: '40px', marginTop: '20px', textAlign: 'center' }}>
-            <div>
-              <h2 style={{ fontSize: '2.5rem', margin: 0, color: '#00d2ff' }}>47</h2>
-              <p style={{ color: '#aaa' }}>Counties Covered</p>
-            </div>
-            <div>
-              <h2 style={{ fontSize: '2.5rem', margin: 0, color: '#00d2ff' }}>1000+</h2>
-              <p style={{ color: '#aaa' }}>Courses Listed</p>
-            </div>
-            <div>
-              <h2 style={{ fontSize: '2.5rem', margin: 0, color: '#00d2ff' }}>24/7</h2>
-              <p style={{ color: '#aaa' }}>AI Availability</p>
-            </div>
-          </div>
-
-          {/* FOOTER */}
-          <footer style={{ textAlign: 'center', padding: '60px 0', color: '#666' }}>
-            <p>&copy; 2026 AI Career Coach Kenya. Built with 🧠 and 💻.</p>
-          </footer>
-
-        </div>
-      )}
-
-      {/* --- PAGES --- */}
-      {currentPage === 'pathfinder' && (
-         <div className="animate-fade-in">
-           <Pathfinder />
-         </div>
-      )}
-
-      {currentPage === 'dashboard' && (
-        <div className="animate-fade-in">
-           <Dashboard />
-        </div>
-      )}
-
+      <footer className="site-footer">
+        <button className="footer-wordmark" onClick={() => navigateTo('home')}>forma<span>.</span></button>
+        <span>Career and learning, with Kenya in mind.</span>
+        <span>© 2026 Forma</span>
+      </footer>
     </div>
   );
 }

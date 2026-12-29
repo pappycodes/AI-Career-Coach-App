@@ -15,7 +15,7 @@ export default function Pathfinder() {
   const [selectedType, setSelectedType] = useState('');
   const [institutions, setInstitutions] = useState<string[]>([]);
   const [selectedInstitution, setSelectedInstitution] = useState('');
-  const [courses, setCourses] = useState<any>(null);
+  const [courses, setCourses] = useState<Record<string, string[]> | null>(null);
 
   // --- LOGIC ---
   const sendMessage = async () => {
@@ -33,7 +33,7 @@ export default function Pathfinder() {
       });
       const data = await response.json();
       setMessages(prev => [...prev, { sender: 'bot', text: data.recommended_course }]);
-    } catch (error) {
+    } catch {
       setMessages(prev => [...prev, { sender: 'bot', text: "Connection error. Try again." }]);
     } finally {
       setIsTyping(false);
@@ -57,105 +57,81 @@ export default function Pathfinder() {
     fetch(`https://ai-career-coach-app-kbcq.onrender.com/locations/courses?county=${selectedCounty}&type=${selectedType}&institution=${val}`).then(res => res.json()).then(setCourses);
   };
 
-  // --- RENDER ---
   return (
-    <div style={{ padding: '40px', maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ textAlign: 'center', fontSize: '3rem', marginBottom: '10px' }}>🇰🇪 Education Hub</h1>
-      <p style={{ textAlign: 'center', color: '#aaa', marginBottom: '50px' }}>
-        Ask the AI or Search the Database.
-      </p>
+    <div className="subpage">
+      <header className="page-intro">
+        <p className="eyebrow"><span className="eyebrow-line" /> Learning, close to home</p>
+        <h1>Find a course that<br />opens a new door.</h1>
+        <p>Talk through what interests you, or explore courses and institutions across Kenya.</p>
+      </header>
 
-      {/* GRID LAYOUT */}
-      <div className="responsive-grid">
-        
-        {/* --- LEFT: AI CHAT --- */}
-        <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', border: '1px solid #444' }}>
-          <h2 style={{ borderBottom: '1px solid #444', paddingBottom: '10px', margin: '0 0 20px 0' }}>🤖 AI Assistant</h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginBottom: '20px' }}>
+      <div className="education-layout">
+        <section className="panel" aria-labelledby="coach-title">
+          <div className="panel-heading">
+            <div><p className="panel-kicker">A THOUGHTFUL PLACE TO START</p><h2 id="coach-title">Talk it through</h2></div>
+            <span className="panel-index">01 / 02</span>
+          </div>
+          <div className="chat-messages" aria-live="polite">
             {messages.map((msg, index) => (
-              <div key={index} style={{
-                alignSelf: msg.sender === 'user' ? 'flex-end' : 'flex-start',
-                backgroundColor: msg.sender === 'user' ? '#646cff' : '#333',
-                color: 'white',
-                padding: '12px 18px',
-                borderRadius: '15px',
-                maxWidth: '85%',
-                lineHeight: '1.5',
-                textAlign: 'left'
-              }}>
-                {msg.text}
-              </div>
+              <div key={index} className={`chat-bubble ${msg.sender}`}>{msg.text}</div>
             ))}
-            {isTyping && <div style={{ color: '#aaa', fontStyle: 'italic' }}>AI is typing...</div>}
+            {isTyping && <div className="typing-note" role="status">Thinking through some options…</div>}
           </div>
-
-          <div style={{ display: 'flex', gap: '10px', borderTop: '1px solid #444', paddingTop: '20px' }}>
-            <input 
+          <form className="chat-input-row" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
+            <input
               value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-              placeholder="Type here..."
-              style={{ flex: 1, padding: '15px', borderRadius: '30px', border: '1px solid #555', background: '#222', color: 'white' }}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="What are you interested in?"
+              aria-label="Tell us what you are interested in"
             />
-            <button 
-              onClick={sendMessage} 
-              style={{ borderRadius: '50%', width: '50px', height: '50px', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', background: '#646cff', border: 'none', cursor: 'pointer' }}
-            >
-              ➤
-            </button>
-          </div>
-        </div>
+            <button type="submit" aria-label="Send message">→</button>
+          </form>
+        </section>
 
-        {/* --- RIGHT: DATABASE SEARCH --- */}
-        <div className="glass-card" style={{ borderLeft: '5px solid #00d2ff' }}>
-          <h2>🏛️ Search Institutions</h2>
-          
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '5px', color: '#aaa' }}>County</label>
-            <select value={selectedCounty} onChange={(e) => handleCountyChange(e.target.value)} style={selectStyle}>
-              <option value="">-- Select --</option>
-              {counties.map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
+        <section className="panel" aria-labelledby="finder-title">
+          <div className="panel-heading">
+            <div><p className="panel-kicker">EXPLORE THE DIRECTORY</p><h2 id="finder-title">Browse institutions</h2></div>
+            <span className="panel-index">02 / 02</span>
           </div>
-
-          {selectedCounty && (
-            <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '5px', color: '#aaa' }}>Type</label>
-              <select value={selectedType} onChange={(e) => handleTypeChange(e.target.value)} style={selectStyle}>
-                <option value="">-- Select --</option>
-                {types.map(t => <option key={t} value={t}>{t}</option>)}
+          <div className="finder-form">
+            <div className="field-group">
+              <label htmlFor="county">County</label>
+              <select id="county" value={selectedCounty} onChange={(e) => handleCountyChange(e.target.value)}>
+                <option value="">Choose a county</option>
+                {counties.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
-          )}
-
-          {selectedType && (
-            <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '5px', color: '#aaa' }}>Institution</label>
-              <select value={selectedInstitution} onChange={(e) => handleInstitutionChange(e.target.value)} style={selectStyle}>
-                <option value="">-- Select --</option>
-                {institutions.map(i => <option key={i} value={i}>{i}</option>)}
-              </select>
-            </div>
-          )}
-
+            {selectedCounty && (
+              <div className="field-group">
+                <label htmlFor="institution-type">Institution type</label>
+                <select id="institution-type" value={selectedType} onChange={(e) => handleTypeChange(e.target.value)}>
+                  <option value="">Choose a type</option>
+                  {types.map(t => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </div>
+            )}
+            {selectedType && (
+              <div className="field-group">
+                <label htmlFor="institution">Institution</label>
+                <select id="institution" value={selectedInstitution} onChange={(e) => handleInstitutionChange(e.target.value)}>
+                  <option value="">Choose an institution</option>
+                  {institutions.map(i => <option key={i} value={i}>{i}</option>)}
+                </select>
+              </div>
+            )}
+          </div>
           {courses && (
-            <div style={{ marginTop: '30px' }}>
+            <div className="course-results">
               {Object.keys(courses).map(level => (
-                <div key={level} style={{ marginBottom: '20px' }}>
-                  <h3 style={{ borderBottom: '1px solid #444', paddingBottom: '5px', color: '#00d2ff' }}>{level}s</h3>
-                  <ul style={{ paddingLeft: '20px', color: '#ddd' }}>
-                    {courses[level].map((c: string) => <li key={c} style={{ marginBottom: '5px' }}>{c}</li>)}
-                  </ul>
+                <div key={level}>
+                  <h3>{level}s</h3>
+                  <ul>{courses[level].map((course: string) => <li key={course}>{course}</li>)}</ul>
                 </div>
               ))}
             </div>
           )}
-        </div>
-
+        </section>
       </div>
     </div>
   );
 }
-
-const selectStyle = { width: '100%', padding: '12px', borderRadius: '8px', background: '#222', color: 'white', border: '1px solid #444' };
