@@ -8,6 +8,11 @@ node_modules/
 # Build outputs
 dist/
 build/
+.gradle/
+local.properties
+captures/
+*.apk
+*.aab
 
 # System files
 .DS_Store

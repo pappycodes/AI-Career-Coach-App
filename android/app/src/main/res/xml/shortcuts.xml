@@ -1,0 +1,24 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_search"
+        android:shortcutId="scan_job"
+        android:shortcutShortLabel="Scan job for scams"
+        android:shortcutLongLabel="Verify a job before you apply">
+        <intent
+            android:action="com.aicareercoach.android.action.SCAN_JOB"
+            android:targetClass="com.aicareercoach.android.MainActivity"
+            android:targetPackage="com.aicareercoach.android" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@android:drawable/ic_btn_speak_now"
+        android:shortcutId="mock_interview"
+        android:shortcutShortLabel="Mock interview"
+        android:shortcutLongLabel="Start a five-minute mock interview">
+        <intent
+            android:action="com.aicareercoach.android.action.MOCK_INTERVIEW"
+            android:targetClass="com.aicareercoach.android.MainActivity"
+            android:targetPackage="com.aicareercoach.android" />
+    </shortcut>
+</shortcuts>

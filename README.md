@@ -66,9 +66,12 @@ Whether you are a student looking for the right university course or a graduate 
 
 ## Native Android app
 
-The Kotlin + Jetpack Compose client is being built as a separate project under
-[`android/`](android/README.md). Its Room-backed Clean Architecture foundation
-is documented there; the existing web frontend and Node backend are unchanged.
+The Kotlin + Jetpack Compose client lives in a separate project under
+[`android/`](android/README.md). It contains offline-first feature flows and
+Room persistence. The Node backend has authenticated AI/payment gateway
+scaffolding; live Android gateway actions remain gated until production
+authentication, endpoint configuration and durable payment settlement are in
+place. The React frontend remains unchanged.
 
 ---
 
