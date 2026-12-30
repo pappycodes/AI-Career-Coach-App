@@ -127,10 +127,11 @@ not an approved claim.
 `POST /api/v1/payments/mpesa/stk-push` (Firebase-authenticated)
 
 ```json
-{"phone":"0712345678","packId":"cv_pack","idempotencyKey":"purchase-uuid-v4"}
+{"phone":"0712345678","packId":"cv_pack","idempotencyKey":"00000000-0000-4000-8000-000000000000"}
 ```
 
-The server prices packs; a client cannot submit a price or credit quantity.
+Generate a new UUID for each purchase. The server prices packs; a client
+cannot submit a price or credit quantity.
 `cv_pack` costs KSh 40 and grants one CV action; `interview_pack` costs KSh
 100 and grants three interview actions.
 
