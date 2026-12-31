@@ -96,7 +96,7 @@ export default function App() {
       <footer className="site-footer">
         <button className="footer-wordmark" onClick={() => navigateTo('home')}>forma<span>.</span></button>
         <span>Career and learning, with Kenya in mind.</span>
-        <span>© 2026 Forma</span>
+        <span>© 2027 Forma</span>
       </footer>
     </div>
   );
